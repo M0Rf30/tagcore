@@ -21,6 +21,7 @@ pub mod keys;
 pub mod matching;
 pub mod mb;
 pub mod metadata;
+pub mod naming;
 pub mod py;
 pub mod pyre;
 pub mod release;
