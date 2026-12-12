@@ -22,6 +22,8 @@
 //! | `$firstalphachar(t[,other])`, `$initials(t)` | upper-case first letter or `other` (`#`); first letters of the words |
 //! | `$swapprefix(t[,prefix…])`, `$delprefix(t[,prefix…])` | `The Who` → `Who, The` (default prefixes `A`, `The`); `The Who` → `Who` |
 //! | `$set(name,value)`, `$get(name)` | sets a variable for the rest of the script (no output); reads one |
+//! Line breaks in a script are ignored, as in Picard, so a long script can be laid out over
+//! several lines.
 //!
 //! Variables are the file's tags (several values are joined with `; `), plus the hidden
 //! `%_length%` (`m:ss`, from `~length`), `%_extension%` and any other `%_name%`, which reads
@@ -218,6 +220,8 @@ impl Parser {
                         _ => text.push('\\'),
                     }
                 }
+                // Picard ignores line breaks.
+                '\n' | '\r' => self.pos += 1,
                 '%' => {
                     flush(&mut nodes, &mut text);
                     nodes.push(self.variable()?);
@@ -894,6 +898,115 @@ mod tests {
         assert!(Script::parse(&deep).is_err());
         // A stray `)` or `,` outside a call is text.
         assert_eq!(eval("a),b"), "a),b");
+    }
+
+    /// Picard's "Preset 1" (its default file naming script), as saved in `Picard.ini`.
+    const PRESET_1: &str = "$if2(%albumartist%,%artist%)/\n$if(%albumartist%,%album%/,)\n$if($gt(%totaldiscs%,1),$if($gt(%totaldiscs%,9),$num(%discnumber%,2),%discnumber%)-,)$if($and(%albumartist%,%tracknumber%),$num(%tracknumber%,2) ,)$if(%_multiartist%,%artist% - ,)%title%";
+
+    #[test]
+    fn preset_1_single_artist_single_disc() {
+        let metadata = tags(&[
+            ("albumartist", "Radiohead"),
+            ("artist", "Radiohead"),
+            ("album", "OK Computer"),
+            ("tracknumber", "1"),
+            ("title", "Airbag"),
+            ("discnumber", "1"),
+            ("totaldiscs", "1"),
+        ]);
+        assert_eq!(
+            render(PRESET_1, &metadata),
+            "Radiohead/OK Computer/01 Airbag"
+        );
+    }
+
+    #[test]
+    fn preset_1_multi_disc_pads_the_disc_from_ten_discs() {
+        let mut metadata = tags(&[
+            ("albumartist", "Artist"),
+            ("artist", "Artist"),
+            ("album", "Box"),
+            ("tracknumber", "7"),
+            ("title", "Song"),
+            ("discnumber", "3"),
+            ("totaldiscs", "2"),
+        ]);
+        assert_eq!(render(PRESET_1, &metadata), "Artist/Box/3-07 Song");
+        metadata.set("totaldiscs", "9");
+        assert_eq!(render(PRESET_1, &metadata), "Artist/Box/3-07 Song");
+        metadata.set("totaldiscs", "12");
+        assert_eq!(render(PRESET_1, &metadata), "Artist/Box/03-07 Song");
+        metadata.set("discnumber", "11");
+        assert_eq!(render(PRESET_1, &metadata), "Artist/Box/11-07 Song");
+    }
+
+    #[test]
+    fn preset_1_various_artists_names_the_track_artist() {
+        let metadata = tags(&[
+            ("albumartist", "Various Artists"),
+            ("artist", "Some Band"),
+            ("album", "Hits"),
+            ("tracknumber", "4"),
+            ("title", "Song"),
+            ("~multiartist", "1"),
+        ]);
+        assert_eq!(
+            render(PRESET_1, &metadata),
+            "Various Artists/Hits/04 Some Band - Song"
+        );
+    }
+
+    #[test]
+    fn preset_1_without_album_artist_is_artist_and_title() {
+        let metadata = tags(&[
+            ("artist", "Solo"),
+            ("album", "Ignored"),
+            ("tracknumber", "4"),
+            ("title", "Song"),
+        ]);
+        assert_eq!(render(PRESET_1, &metadata), "Solo/Song");
+    }
+
+    #[test]
+    fn line_breaks_in_a_script_are_ignored() {
+        assert_eq!(eval("a\nb\r\n$if(x,\nc,d)"), "abc");
+    }
+
+    const PRESET_2: &str = "%albumartist%/\n%album%/\n%tracknumber%. %title%";
+    const PRESET_3: &str = "$if2(%albumartist%,%artist%)/\n$if(%albumartist%,%album%/,)\n$if($gt(%totaldiscs%,1),%discnumber%-,)\n$if($and(%albumartist%,%tracknumber%),$num(%tracknumber%,2) ,)\n$if(%_multiartist%,%artist% - ,)\n%title%";
+
+    #[test]
+    fn picard_presets_2_and_3() {
+        let single = tags(&[
+            ("albumartist", "Radiohead"),
+            ("artist", "Radiohead"),
+            ("album", "OK Computer"),
+            ("tracknumber", "1"),
+            ("title", "Airbag"),
+            ("totaldiscs", "1"),
+        ]);
+        assert_eq!(render(PRESET_2, &single), "Radiohead/OK Computer/1. Airbag");
+        assert_eq!(render(PRESET_3, &single), "Radiohead/OK Computer/01 Airbag");
+        let mut multi = single.clone();
+        multi.set("totaldiscs", "12");
+        multi.set("discnumber", "3");
+        assert_eq!(
+            render(PRESET_3, &multi),
+            "Radiohead/OK Computer/3-01 Airbag"
+        );
+        let various = tags(&[
+            ("albumartist", "Various Artists"),
+            ("artist", "Some Band"),
+            ("album", "Hits"),
+            ("tracknumber", "4"),
+            ("title", "Song"),
+            ("~multiartist", "1"),
+        ]);
+        assert_eq!(
+            render(PRESET_3, &various),
+            "Various Artists/Hits/04 Some Band - Song"
+        );
+        assert_eq!(render(PRESET_2, &various), "Various Artists/Hits/4. Song");
     }
 
     #[test]
