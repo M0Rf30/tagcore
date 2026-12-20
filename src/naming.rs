@@ -593,29 +593,91 @@ fn clean_value(raw: &str) -> String {
         .collect()
 }
 
-/// One path segment: characters invalid in file names replaced, trimmed, cut short; `None`
-/// when nothing is left.
-fn clean_segment(raw: &str) -> Option<String> {
-    let mut segment: String = raw
-        .chars()
-        .filter(|c| !c.is_control())
-        .map(|c| {
-            if matches!(c, '\\' | '/' | ':' | '*' | '?' | '"' | '<' | '>' | '|') {
-                '_'
-            } else {
-                c
-            }
-        })
-        .collect();
-    if segment.len() > SEGMENT_MAX_BYTES {
-        let mut end = SEGMENT_MAX_BYTES;
-        while !segment.is_char_boundary(end) {
-            end -= 1;
+/// How [`sanitize_segment`] cleans one path segment.
+///
+/// The default is what the naming scripts use: cut at 200 bytes, leading dots and dashes kept,
+/// nothing left means no segment. Applications with stricter needs (a name later passed to a
+/// shell, or written to a Windows share) switch the other options on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SegmentOptions<'a> {
+    /// The segment is cut to at most this many bytes, on a character boundary.
+    pub max_bytes: usize,
+    /// Leading `-` (and whitespace and, with `strip_leading_dots`, dots) are removed, so the
+    /// name cannot be read as a command-line flag.
+    pub strip_leading_dash: bool,
+    /// Leading `.` are removed, so the name is never hidden. Trailing dots are always removed.
+    pub strip_leading_dots: bool,
+    /// A name whose stem is a Windows device name (`CON`, `PRN`, `AUX`, `NUL`, `COM1`-`COM9`,
+    /// `LPT1`-`LPT9`) gets a `_` prefix.
+    pub avoid_device_names: bool,
+    /// What a segment that is empty after cleaning becomes; `None` makes
+    /// [`sanitize_segment`] return `None`.
+    pub fallback: Option<&'a str>,
+}
+
+impl Default for SegmentOptions<'_> {
+    fn default() -> Self {
+        Self {
+            max_bytes: SEGMENT_MAX_BYTES,
+            strip_leading_dash: false,
+            strip_leading_dots: false,
+            avoid_device_names: false,
+            fallback: None,
         }
-        segment.truncate(end);
     }
-    let trimmed = segment.trim_start_matches(' ').trim_end_matches([' ', '.']);
-    (!trimmed.is_empty()).then(|| trimmed.to_owned())
+}
+
+/// One path segment made safe: control characters removed, characters invalid in file names
+/// (`\ / : * ? " < > |`) replaced by `_`, surrounding whitespace and trailing dots trimmed, cut
+/// to `options.max_bytes`. `.` and `..` never survive. `None` when nothing is left and
+/// `options.fallback` is `None`.
+#[must_use]
+pub fn sanitize_segment(raw: &str, options: &SegmentOptions<'_>) -> Option<String> {
+    let mut segment = String::new();
+    for c in raw.trim().chars() {
+        if c.is_control() {
+            continue;
+        }
+        let c = if matches!(c, '\\' | '/' | ':' | '*' | '?' | '"' | '<' | '>' | '|') {
+            '_'
+        } else {
+            c
+        };
+        if segment.len() + c.len_utf8() > options.max_bytes {
+            break;
+        }
+        segment.push(c);
+    }
+    let trimmed = segment
+        .trim_start_matches(|c: char| {
+            c.is_whitespace()
+                || (options.strip_leading_dash && c == '-')
+                || (options.strip_leading_dots && c == '.')
+        })
+        .trim_end_matches(|c: char| c.is_whitespace() || c == '.');
+    let cleaned = if trimmed.is_empty() {
+        return options.fallback.map(str::to_owned);
+    } else if options.avoid_device_names && is_device_name(trimmed) {
+        format!("_{trimmed}")
+    } else {
+        trimmed.to_owned()
+    };
+    Some(cleaned)
+}
+
+/// Windows refuses these names with any extension (`CON.flac`).
+fn is_device_name(name: &str) -> bool {
+    let stem = name.split('.').next().unwrap_or(name).trim_end();
+    let upper = stem.to_ascii_uppercase();
+    matches!(upper.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+        || upper
+            .strip_prefix("COM")
+            .or_else(|| upper.strip_prefix("LPT"))
+            .is_some_and(|n| matches!(n.as_bytes(), [b'1'..=b'9']))
+}
+
+fn clean_segment(raw: &str) -> Option<String> {
+    sanitize_segment(raw, &SegmentOptions::default())
 }
 
 #[cfg(test)]
@@ -1012,5 +1074,51 @@ mod tests {
     #[test]
     fn default_naming_parses() {
         assert!(Script::parse(DEFAULT_NAMING).is_ok());
+    }
+
+    #[test]
+    fn sanitize_segment_defaults_keep_dashes_and_leading_dots() {
+        let options = SegmentOptions::default();
+        assert_eq!(sanitize_segment("-x", &options).as_deref(), Some("-x"));
+        assert_eq!(sanitize_segment(".x", &options).as_deref(), Some(".x"));
+        assert_eq!(
+            sanitize_segment("a/b:c", &options).as_deref(),
+            Some("a_b_c")
+        );
+        assert_eq!(sanitize_segment("CON", &options).as_deref(), Some("CON"));
+        assert_eq!(sanitize_segment(" .. ", &options), None);
+    }
+
+    #[test]
+    fn sanitize_segment_strict_options() {
+        let options = SegmentOptions {
+            max_bytes: 10,
+            strip_leading_dash: true,
+            strip_leading_dots: true,
+            avoid_device_names: true,
+            fallback: Some("track"),
+        };
+        assert_eq!(sanitize_segment("..", &options).as_deref(), Some("track"));
+        assert_eq!(sanitize_segment("", &options).as_deref(), Some("track"));
+        assert_eq!(sanitize_segment("-.- -rf", &options).as_deref(), Some("rf"));
+        assert_eq!(
+            sanitize_segment("aux.flac", &options).as_deref(),
+            Some("_aux.flac")
+        );
+        assert_eq!(sanitize_segment("nul ", &options).as_deref(), Some("_nul"));
+        assert_eq!(sanitize_segment("COM0", &options).as_deref(), Some("COM0"));
+        assert_eq!(
+            sanitize_segment("Console", &options).as_deref(),
+            Some("Console")
+        );
+        // Cut on a character boundary: "ééééé" is 10 bytes, a sixth would not fit.
+        assert_eq!(
+            sanitize_segment("ééééé é", &options).as_deref(),
+            Some("ééééé")
+        );
+        assert_eq!(
+            sanitize_segment("a\0b\u{7}c", &options).as_deref(),
+            Some("abc")
+        );
     }
 }

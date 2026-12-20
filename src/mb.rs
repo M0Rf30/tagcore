@@ -20,6 +20,7 @@ use crate::release::{Release, ReleaseCandidate, ReleaseQuery, Track};
 use crate::settings::MetadataSettings;
 
 mod artist;
+pub mod browse;
 mod folksonomy;
 mod map;
 mod relations;

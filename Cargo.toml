@@ -8,8 +8,11 @@ repository = "https://github.com/M0Rf30/tagcore"
 
 [dependencies]
 chromaprint-next = { git = "https://github.com/attilagyorffy/chromaprint-next", rev = "6eb8d2aba5ff171a2d54bd613e9342c26654d25c", version = "0.1.0" }
+ebur128 = "0.1"
+getrandom = "0.4"
 image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "gif", "webp", "tiff"] }
 log = "0.4.35"
+md-5 = "0.11"
 playcore = { git = "https://github.com/M0Rf30/playcore", tag = "v0.3.0" }
 regex = "1.13.1"
 serde = { version = "1.0.230", features = ["derive"] }
@@ -22,3 +25,7 @@ thiserror = "2.0.21"
 unicode-general-category = "1.1.0"
 unicode-normalization = "0.1.26"
 unicode-script = "0.5.9"
+
+# The browser's `crypto.getRandomValues` for the Subsonic salt; tagcore builds for wasm32.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }

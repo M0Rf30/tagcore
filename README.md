@@ -16,6 +16,15 @@ names (`title`, `albumartist`, `musicbrainz_recordingid`, ...).
 | `mb`, `genre`, `discogs`, `acoustid` | MusicBrainz, folksonomy genres, Discogs and AcoustID clients and mappers |
 | `matching`, `cluster` | Release/recording matching and file clustering |
 | `release`, `settings` | `Release` model; `MetadataSettings` / `GenresSettings` (serde, stable field names) |
+| `replaygain` | ReplayGain 2.0 (EBU R128) measurement per track and album, gain/peak and Opus `R128_*` tag writing and parsing |
+| `coverart` | Cover chain: image in the folder, Cover Art Archive, Discogs; minimum size and downscaling |
+| `identify` | Matches a folder of files to a MusicBrainz release (AcoustID or search, track count and lengths) |
+| `naming` | Picard naming scripts; `sanitize_segment` with per-app `SegmentOptions` |
+| `place` | Moving files into a library: `ConflictPolicy`, batch collisions, resumable `Placed`, cross-filesystem copies |
+| `verify`, `quality` | Download checks (durations, track count, track order) and the lossy-ceiling spectrum detector |
+| `scrobble` | Last.fm / Libre.fm and ListenBrainz request builders and parsers; loved-tracks paging |
+| `library` | MPD `update` and OpenSubsonic token auth / `startScan` |
+| `fsutil` | Crash-safe `atomic_write`, `set_aside`, `prune_dir`, `sync_dir` |
 | `py`, `pyre` | Python string / `re` semantics the MusicBrainz and genre code relies on |
 
 ## HTTP transport
