@@ -19,9 +19,9 @@ dependencies = [
 
 [[package]]
 name = "autocfg"
-version = "1.5.1"
+version = "1.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
 name = "bitflags"
@@ -91,9 +91,9 @@ checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
 
 [[package]]
 name = "crc32fast"
-version = "1.5.4"
+version = "1.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5f97d3416d5337d15c4b0d78c8c91df922ca143f57ec20e2d1c188333047ef04"
+checksum = "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945"
 dependencies = [
  "cfg-if",
 ]
@@ -247,9 +247,9 @@ dependencies = [
 
 [[package]]
 name = "image-webp"
-version = "0.2.4"
+version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "525e9ff3e1a4be2fbea1fdf0e98686a6d98b4d8f937e1bf7402245af1909e8c3"
+checksum = "7c8d2831f3eb9706eeac62164959a288f12c047a3c53b353c6c00d5d60eb5c7f"
 dependencies = [
  "byteorder-lite",
  "quick-error",
@@ -257,9 +257,9 @@ dependencies = [
 
 [[package]]
 name = "itoa"
-version = "1.0.18"
+version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "js-sys"
@@ -279,9 +279,9 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "libc"
-version = "0.2.191"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "lock_api"
@@ -310,9 +310,9 @@ dependencies = [
 
 [[package]]
 name = "memchr"
-version = "2.8.3"
+version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
 name = "miniz_oxide"
@@ -336,9 +336,9 @@ dependencies = [
 
 [[package]]
 name = "moxcms"
-version = "0.8.1"
+version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bb85c154ba489f01b25c0d36ae69a87e4a1c73a72631fc6c0eb6dde34a73e44b"
+checksum = "c43bc72de2af4ccf9054523f29f90a5d5358c7fa55b10cbed92de2208ba71191"
 dependencies = [
  "num-traits",
  "pxfm",
@@ -395,8 +395,8 @@ dependencies = [
 
 [[package]]
 name = "playcore"
-version = "0.3.1"
-source = "git+https://github.com/M0Rf30/playcore?tag=v0.3.1#529fce55d800c4b4365ac9f1d8d87ddbf3b2d7f5"
+version = "0.3.2"
+source = "git+https://github.com/M0Rf30/playcore?tag=v0.3.2#afacac6c7b28848e8be40f0834b4084f9549f359"
 dependencies = [
  "log",
  "parking_lot",
@@ -436,9 +436,9 @@ dependencies = [
 
 [[package]]
 name = "pxfm"
-version = "0.1.30"
+version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
+checksum = "9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f"
 
 [[package]]
 name = "quick-error"
@@ -472,9 +472,9 @@ dependencies = [
 
 [[package]]
 name = "regex"
-version = "1.13.1"
+version = "1.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
+checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
 dependencies = [
  "aho-corasick",
  "memchr",
@@ -484,9 +484,9 @@ dependencies = [
 
 [[package]]
 name = "regex-automata"
-version = "0.4.18"
+version = "0.4.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"
+checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
 dependencies = [
  "aho-corasick",
  "memchr",
@@ -501,9 +501,9 @@ checksum = "cab834c73d247e67f4fae452806d17d3c7501756d98c8808d7c9c7aa7d18f973"
 
 [[package]]
 name = "regex-syntax"
-version = "0.8.11"
+version = "0.8.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
+checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "rustfft"
@@ -558,7 +558,7 @@ checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -582,9 +582,9 @@ checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 
 [[package]]
 name = "smallvec"
-version = "1.16.5"
+version = "1.16.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "149309498a5f7334b12ddae0cad8aba81ce785fe91755068867e017cf98fee46"
+checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
 
 [[package]]
 name = "strength_reduce"
@@ -601,7 +601,7 @@ checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
 [[package]]
 name = "symphonia"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "lazy_static",
  "symphonia-bundle-ape",
@@ -681,7 +681,7 @@ dependencies = [
 [[package]]
 name = "symphonia-bundle-ape"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -689,7 +689,7 @@ dependencies = [
 [[package]]
 name = "symphonia-bundle-flac"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -700,7 +700,7 @@ dependencies = [
 [[package]]
 name = "symphonia-bundle-mp3"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "lazy_static",
  "log",
@@ -712,7 +712,7 @@ dependencies = [
 [[package]]
 name = "symphonia-bundle-musepack"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -722,7 +722,7 @@ dependencies = [
 [[package]]
 name = "symphonia-bundle-shorten"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -731,7 +731,7 @@ dependencies = [
 [[package]]
 name = "symphonia-bundle-tak"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -740,7 +740,7 @@ dependencies = [
 [[package]]
 name = "symphonia-bundle-tta"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -749,7 +749,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-aac"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "lazy_static",
  "log",
@@ -760,7 +760,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-ac3"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -770,7 +770,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-ac4"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -779,7 +779,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-adpcm"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -788,7 +788,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-alac"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -798,7 +798,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-als"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -807,7 +807,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-amrnb"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -816,7 +816,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-amrwb"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -825,7 +825,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-aptx"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -834,7 +834,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-atrac"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -844,7 +844,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-atrac3plus"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -853,7 +853,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-atrac9"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -862,7 +862,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-cook"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -870,7 +870,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-dca"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -880,7 +880,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-dolby-e"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -890,7 +890,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-dsd"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -899,7 +899,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-evrc"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -907,7 +907,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-g7231"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -915,7 +915,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-g729"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -924,7 +924,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-gsm"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -932,7 +932,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-hca"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -940,7 +940,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-ilbc"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -949,7 +949,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-imc"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -957,7 +957,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-lc3"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -966,7 +966,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-ldac"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -975,7 +975,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-mace"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -983,7 +983,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-nellymoser"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -993,7 +993,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-opus"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1002,7 +1002,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-pcm"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1011,7 +1011,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-qcelp"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -1019,7 +1019,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-qdesign"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -1027,7 +1027,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-ra"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -1035,7 +1035,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-ralf"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1044,7 +1044,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-sbc"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1053,7 +1053,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-sipr"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -1061,7 +1061,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-siren"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "symphonia-core",
 ]
@@ -1069,7 +1069,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-speex"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1079,7 +1079,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-truehd"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1089,7 +1089,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-truespeech"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1098,7 +1098,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-twinvq"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1108,7 +1108,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-vorbis"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1118,7 +1118,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-wavpack"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1127,7 +1127,7 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-wma"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1136,7 +1136,7 @@ dependencies = [
 [[package]]
 name = "symphonia-common"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1146,7 +1146,7 @@ dependencies = [
 [[package]]
 name = "symphonia-core"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "bitflags 2.13.2",
  "bytemuck",
@@ -1160,7 +1160,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-amr"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1169,7 +1169,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-asf"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1179,7 +1179,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-avi"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1189,7 +1189,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-bt"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-codec-aptx",
@@ -1201,7 +1201,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-caf"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1212,7 +1212,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-dsd"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1222,7 +1222,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-es"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1232,7 +1232,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-flv"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-codec-aac",
@@ -1243,7 +1243,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-game"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1252,7 +1252,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-isomp4"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1263,7 +1263,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-mkv"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "lazy_static",
  "log",
@@ -1275,7 +1275,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-mpegps"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1285,7 +1285,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-mpegts"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-codec-aac",
@@ -1296,7 +1296,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-ogg"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1307,7 +1307,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-qcp"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1316,7 +1316,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-real"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1326,7 +1326,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-riff"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "extended",
  "log",
@@ -1338,7 +1338,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-sound"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1348,7 +1348,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-spdif"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1358,7 +1358,7 @@ dependencies = [
 [[package]]
 name = "symphonia-format-vqf"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-core",
@@ -1367,7 +1367,7 @@ dependencies = [
 [[package]]
 name = "symphonia-metadata"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "lazy_static",
  "log",
@@ -1379,7 +1379,7 @@ dependencies = [
 [[package]]
 name = "symphonia-tagging"
 version = "0.6.1"
-source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#2902234fa7eb71419a9a4a061491d4b306a9479b"
+source = "git+https://github.com/M0Rf30/Symphonia?branch=rmpd-next#a60b24164e84d96ebf399237b673546874d9f10b"
 dependencies = [
  "log",
  "symphonia-common",
@@ -1402,9 +1402,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "3.0.9"
+version = "3.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1452,7 +1452,7 @@ checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1549,7 +1549,7 @@ dependencies = [
  "bumpalo",
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
  "wasm-bindgen-shared",
 ]
 
@@ -1576,18 +1576,18 @@ checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
 
 [[package]]
 name = "zerocopy"
-version = "0.8.63"
+version = "0.8.66"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e5fe1f8f1b06191a00962174c61aa5005e0bb391a6d80d07e24d115c01a92ed8"
+checksum = "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a"
 dependencies = [
  "zerocopy-derive",
 ]
 
 [[package]]
 name = "zerocopy-derive"
-version = "0.8.63"
+version = "0.8.66"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "863ad3ac83293fb4d740aedbfdc9240dd8d1a50c1099acd76ce80ce7c7230c7f"
+checksum = "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1596,9 +1596,9 @@ dependencies = [
 
 [[package]]
 name = "zlib-rs"
-version = "0.6.8"
+version = "0.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b268e58e7c693d7c271f93ffc4ba3b380412554231c85bf61ca7af91042a4112"
+checksum = "7e4ed0bf7436019eef56a2c8f4a7a7b420b63852ef94040b93a82877682feb14"
 
 [[package]]
 name = "zmij"
@@ -1608,15 +1608,15 @@ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[package]]
 name = "zune-core"
-version = "0.5.3"
+version = "0.5.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d56377fd46368984a170bc5aac5567e52ca5da874caa60bea39fcbca78fb658b"
+checksum = "3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453"
 
 [[package]]
 name = "zune-jpeg"
-version = "0.5.15"
+version = "0.5.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
+checksum = "6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165"
 dependencies = [
  "zune-core",
 ]
